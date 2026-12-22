@@ -2,7 +2,7 @@
 
 VoiceBot is an AI phone receptionist for restaurants, salons, and spas. A business signs up, VoiceBot reads its website to learn the menu, services, and hours, and then gives the business a phone number answered by a voice agent. The agent takes orders and reservations, answers questions, and remembers returning callers. Everything shows up in a dashboard the business manages.
 
-In production it handled more than 10,000 calls a month across paying clients, including a 15-location nail salon chain where it books appointments directly into the salon's booking system.
+In production it handled more than 10,000 calls a month across paying clients, including a multi-location nail salon chain where it books appointments directly into the salon's booking system.
 
 <!-- Add a dashboard screenshot and a short call recording or GIF here. -->
 
@@ -63,4 +63,4 @@ Live phone number purchasing is off by default. Set `ENABLE_LIVE_TWILIO_PROVISIO
 
 I built VoiceBot with AI coding agents (Replit Agent and Claude) doing most of the code generation. My work was the product and system design, choosing and integrating the services above, writing the agent prompts and conversation flows, debugging production issues with real customers on the line, and deciding what to build next. One bug I tracked down was dynamic variables not passing from Twilio to Retell, which meant agents didn't know who was calling.
 
-The fast, agent-driven build left some structural debt. `server/routes.ts` is about 27,000 lines and `client/src/pages/Dashboard.tsx` about 13,000. The next refactor is to split routes by domain (auth, billing, telephony, agents) and break the dashboard into feature modules.
+The fast, agent-driven build left some structural debt. `server/routes.ts` is still about 26,000 lines and `client/src/pages/Dashboard.tsx` about 13,000. I've started splitting the routes by domain: team and organization endpoints now live in `server/routes/`. Auth, billing, telephony and agents are next, followed by breaking the dashboard into feature modules.
